@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zirytowany777.github.io/-4mk-development/sitemap.xml
