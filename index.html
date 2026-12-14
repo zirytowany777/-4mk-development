@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4MK Development</title>
+<meta name="claude:search" content="Strona dewelopera 4MK Development z inwestycją dwóch domów w zabudowie bliźniaczej w Kaleniu koło Żabiej Woli. Zawiera stronę główną, kartę inwestycji z interaktywną wizualizacją frontu do wyboru bliźniaka, tabelą domów, galerią wizualizacji i rzutów, stronę o firmie i kontakt. Minimalistyczny biało-czarny układ z dużymi zdjęciami, w stylu szablonów nieruchomości.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfd,#111210);--soft:light-dark(#f3f3f1,#1a1b18);--ink:light-dark(#080808,#f1f1ee);--txt:light-dark(#6b6767,#a9a8a2);--line:light-dark(#e2e0dd,#2c2d29);--sage:light-dark(#d0d3bd,#2a2d24);--btn:light-dark(#080808,#f1f1ee);--btnt:light-dark(#fff,#080808);--red:#d93a2f;--green:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Arimo,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{color:var(--ink);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em}
+p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 26px;border-radius:999px;background:var(--btn);color:var(--btnt);text-decoration:none;border:1px solid var(--btn);font:600 15px Arimo,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.lbl{font-size:14px;color:var(--txt);display:block;margin-bottom:14px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.scroll{overflow-x:auto}html{scroll-padding-top:90px}
+[data-page]{display:none}[data-page].on{display:block}
+.btn{transition:transform .25s,background .25s,color .25s}.btn:hover{transform:translateY(-2px)}.btn.o:hover{background:var(--btn);color:var(--btnt)}
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .rvi{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}html.js .rvi.in{clip-path:inset(0)}
+@keyframes up{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes pulse{0%{r:34;opacity:.7}100%{r:70;opacity:0}}
+@keyframes pop{from{opacity:0;margin-top:10px}to{opacity:1;margin-top:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}html.js .rvi{clip-path:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--txt)}.stack td:empty{display:none}}
+</style>
+<script>document.documentElement.classList.add('js');new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:32px;height:80px}
+.logo{display:flex;align-items:center;height:100%}.logo img{height:54px;width:auto}.logo .lw{display:none}
+:root[data-theme=dark] .logo .ld{display:none}:root[data-theme=dark] .logo .lw{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .ld{display:none}:root:not([data-theme=light]) .logo .lw{display:block}}
+nav{display:flex;align-items:center;gap:32px;margin-left:auto}
+nav a{text-decoration:none;color:var(--ink);font-size:15px;line-height:80px;position:relative}
+nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:1px;background:var(--ink)}
+.hcta{margin-left:8px}
+.hcall{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;background:var(--btn);color:var(--btnt);place-items:center;transition:transform .25s}.hcall:hover{transform:scale(1.06)}.hcall svg{width:19px;height:19px}
+.burger{display:none;margin-left:10px;width:46px;height:46px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;place-items:center}
+.burger svg{display:block;width:18px;height:12px}
+@media(max-width:960px){
+ header .w{gap:10px}.burger{margin-left:0}.hcta{display:none}.burger,.hcall{display:grid}
+ nav{display:none;position:absolute;top:80px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:0 clamp(16px,3vw,32px) 20px}
+ nav.open{display:flex}
+ nav a{line-height:1.2;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px}
+ nav a.on::after{display:none}nav a.on{font-weight:600}
+}
+</style>
+<header>
+<div class="w">
+<a class="logo" href="#start" aria-label="4MK Development - strona główna"><img class="ld" src="img/logo-dark.png" alt="4MK Development"><img class="lw" src="img/logo-white.png" alt="4MK Development"></a>
+<nav id="nav">
+<a href="#start">Strona główna</a>
+<a href="#kalen">Inwestycja Kaleń</a>
+<a href="#o-firmie">O firmie</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+<a class="btn hcta" href="tel:+48660617455">Zadzwoń: 660 617 455</a>
+<a class="hcall" href="tel:+48660617455" aria-label="Zadzwoń: 660 617 455"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+<button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 1h18M0 6h18M0 11h18"/></svg></button>
+</div>
+</header>
+
+<!-- ============ STRONA GŁÓWNA ============ -->
+<main data-page="start">
+
+<style>
+.hero{padding-top:clamp(40px,6vw,72px);text-align:center}
+.hero .lead{max-width:540px;margin:0 auto 26px;font-size:18px}
+.hero .pic{position:relative;margin-top:clamp(36px,5vw,56px);height:clamp(380px,60vw,760px);overflow:hidden}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead,.hero .btn{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.hero .btn{animation-delay:.15s}
+.hero h1{animation:up 1.2s .35s cubic-bezier(.2,.7,.2,1) both;position:absolute;left:0;right:0;bottom:-.1em;color:#fff;font-size:clamp(38px,11.4vw,170px);letter-spacing:-.055em;line-height:.9;white-space:nowrap;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+</style>
+<section class="hero">
+<div class="w">
+<p class="lead">Domy w zabudowie bliźniaczej w Kaleniu, 40 minut od Warszawy. Murowane, z pompą ciepła i działką przy lesie.</p>
+<a class="btn" href="#kalen">Zobacz inwestycję</a>
+</div>
+<div class="pic">
+<img src="img/ogrod.jpg" alt="Wizualizacja domu w Kaleniu od strony ogrodu, z tarasem i pergolą">
+<h1>4MK Development</h1>
+</div>
+</section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:44px}
+.head p{max-width:440px;margin:14px 0 0}
+.inv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-top:1px solid var(--ink)}
+.inv a.im{display:block;overflow:hidden;aspect-ratio:16/10}
+.inv a.im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.inv a.im:hover img{transform:scale(1.03)}
+.inv .bd{padding:32px 0 32px clamp(24px,4vw,48px);display:flex;flex-direction:column}
+.inv h3{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.spec{display:grid;grid-template-columns:auto 1fr;margin:28px 0;font-size:15px}
+.spec dt,.spec dd{padding:11px 0;border-bottom:1px solid var(--line);margin:0}
+.spec dd{text-align:right;color:var(--ink)}
+.inv .bd .btn{align-self:flex-start;margin-top:auto}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+@media(max-width:860px){.inv{grid-template-columns:minmax(0,1fr)}.inv .bd{padding:28px 0 0}}
+</style>
+<section class="sec">
+<div class="w">
+<div class="head"><div><h2>Inwestycje</h2><p>Pierwszy projekt 4MK to dwa domy w zabudowie bliźniaczej. Jeden jest już sprzedany.</p></div></div>
+<div class="inv">
+<a class="im" href="#kalen"><img src="img/front.jpg" alt="Wizualizacja frontu domów w Kaleniu"></a>
+<div class="bd">
+<span class="status"><i></i>W sprzedaży - ostatni dom</span>
+<h3 style="margin-top:14px">Kaleń</h3>
+<span>gm. Żabia Wola, pow. grodziski</span>
+<dl class="spec">
+<dt>Powierzchnia</dt><dd>131 m²</dd>
+<dt>Działka</dt><dd>600 m²</dd>
+<dt>Pokoje</dt><dd>4 + garaż</dd>
+<dt>Oddanie</dt><dd>maj 2027</dd>
+<dt>Cena</dt><dd>998 000 zł</dd>
+</dl>
+<a class="btn" href="#kalen">Szczegóły</a>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.std{background:var(--soft)}
+.std .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.std .im{aspect-ratio:4/5;overflow:hidden}.std .im img{width:100%;height:100%;object-fit:cover;object-position:30% center}
+.rows{margin-top:36px;border-top:1px solid var(--ink)}
+.rows div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rows h4{font-size:18px;letter-spacing:-.02em}
+.rows p{margin:0}
+@media(max-width:860px){.std .w{grid-template-columns:minmax(0,1fr)}.std .im{aspect-ratio:16/10}.rows div{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="sec std">
+<div class="w">
+<div>
+<h2>Jak budujemy</h2>
+<p style="margin-top:14px;max-width:460px">Standard domów w Kaleniu - bez dopłat i pakietów premium.</p>
+<div class="rows">
+<div><h4>Konstrukcja</h4><p>Ściany murowane, cegła licowa na elewacji, dach dwuspadowy kryty blachą na rąbek.</p></div>
+<div><h4>Ogrzewanie</h4><p>Pompa ciepła.</p></div>
+<div><h4>Stolarka</h4><p>Okna PCV z dużymi przeszkleniami od strony ogrodu.</p></div>
+<div><h4>Działka</h4><p>Ok. 600 m², ogrodzona panelami, z utwardzonym dojazdem. Las w sąsiedztwie.</p></div>
+<div><h4>Media</h4><p>Woda, prąd, internet, szambo.</p></div>
+</div>
+</div>
+<div class="im"><img src="img/lotnicze.jpg" alt="Widok z lotu ptaka na domy przy lesie"></div>
+</div>
+</section>
+
+<style>
+.faq .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,6vw,96px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--ink)}
+summary{cursor:pointer;list-style:none;color:var(--ink);font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:14px;height:14px;transition:transform .2s}details[open] summary svg{transform:rotate(45deg)}
+details p{margin:0 0 22px;max-width:640px}
+@media(max-width:860px){.faq .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec faq">
+<div class="w">
+<div><h2>Pytania</h2><p style="margin:14px 0 26px">Nie ma tu Twojego pytania? Zadzwoń albo napisz.</p><a class="btn o" href="#kontakt">Kontakt</a></div>
+<div id="faq"></div>
+</div>
+</section>
+</main>
+
+<!-- ============ INWESTYCJA KALEŃ ============ -->
+<main data-page="kalen">
+
+<style>
+.crumb{font-size:14px;padding-top:28px}.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
+.ttl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;padding:24px 0 36px}
+.ttl h1{font-size:clamp(48px,8vw,104px);letter-spacing:-.055em;line-height:.92}
+.ttl .loc{font-size:17px;margin-top:14px}
+.avail{text-align:right;font-size:14px}.avail b{display:block;color:var(--ink);font-size:clamp(40px,5vw,60px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.kf div{padding:22px 0 22px 24px;border-left:1px solid var(--line)}.kf div:first-child{border-left:0;padding-left:0}
+.kf span{font-size:14px}.kf b{display:block;color:var(--ink);font-weight:600;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.03em;margin-top:2px}
+@media(max-width:760px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.kf div:nth-child(3){border-left:0;padding-left:0}.kf div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section>
+<div class="w">
+<div class="crumb"><a href="#start">Strona główna</a> &nbsp;/&nbsp; <a href="#kalen">Inwestycje</a> &nbsp;/&nbsp; <span style="color:var(--ink)">Kaleń</span></div>
+<div class="ttl">
+<div><h1>Domy w Kaleniu</h1><div class="loc">Kaleń, gm. Żabia Wola, pow. grodziski</div></div>
+<div class="avail">Dostępne domy<b>1 / 2</b></div>
+</div>
+<div class="kf">
+<div><span>Powierzchnia domu</span><b>131 m²</b></div>
+<div><span>Działka</span><b>600 m²</b></div>
+<div><span>Pokoje</span><b>4 + garaż</b></div>
+<div><span>Termin oddania</span><b>05.2027</b></div>
+</div>
+</div>
+</section>
+
+<style>
+.pick{padding:48px 0 clamp(64px,9vw,120px)}
+.pick .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:20px}
+.legend{display:flex;gap:22px;font-size:14px;color:var(--ink)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:2px}
+.stage{position:relative;background:#cfd6dc;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.seg:focus,.seg:focus-visible,.stage svg:focus{outline:none}.seg:focus-visible{stroke-width:6}
+.stage svg{-webkit-tap-highlight-color:transparent}
+.seg{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:fill .25s,stroke .25s;stroke-width:3;vector-effect:non-scaling-stroke}
+.seg.sold{fill:rgba(217,58,47,.42);stroke:var(--red)}
+.seg.free{fill:rgba(31,157,85,.12);stroke:rgba(255,255,255,.9);stroke-dasharray:8 6}
+.seg.free:hover,.seg.free.act{fill:rgba(31,157,85,.45);stroke:var(--green);stroke-dasharray:none}
+.seg.sold:hover,.seg.sold.act{fill:rgba(217,58,47,.55)}
+.mk{pointer-events:none;font:600 34px Arimo,sans-serif}
+.tip{position:absolute;z-index:2;top:16px;width:min(290px,calc(100% - 24px));background:var(--bg);color:var(--txt);padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.22);transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .2s}
+.tip.on{opacity:1;pointer-events:auto;animation:pop .3s cubic-bezier(.2,.7,.2,1)}
+.ring{fill:none;stroke:#fff;stroke-width:2;animation:pulse 2s ease-out infinite}
+.mk circle,.mk text{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+.tip .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tip .sm{font-size:14px;margin:0 0 12px}
+.tip h4{font-size:22px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;color:#fff}
+.tag.free{background:var(--green)}.tag.sold{background:var(--red)}
+.tip dl{display:grid;grid-template-columns:auto 1fr;margin:0 0 16px;font-size:14px}
+.tip dt,.tip dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}.tip dd{text-align:right;color:var(--ink)}
+.tip .pr{font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.03em;margin-bottom:12px}
+.tip .btn{width:100%}
+.phb{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px;margin:-4px 0 12px}
+.phb svg{width:14px;height:14px}
+td .phb{margin:0 0 0 18px}
+.hint{font-size:14px;margin-top:14px}
+@media(max-width:700px){.tip{position:static;transform:none;width:auto!important;width:auto;box-shadow:none;border:1px solid var(--line);margin-top:16px;display:none}.tip.on{display:block}}
+</style>
+<section class="pick" id="wybor">
+<div class="w">
+<div class="top">
+<div><h2>Wybierz dom</h2><p style="margin:12px 0 0">Najedź na bliźniak, aby zobaczyć szczegóły.</p></div>
+<div class="legend"><span><i style="background:var(--green)"></i>Dostępny</span><span><i style="background:var(--red)"></i>Sprzedany</span></div>
+</div>
+<div class="stage" id="stage">
+<svg viewBox="0 0 1600 820" role="img" aria-label="Wizualizacja frontu domów - bliźniak A sprzedany, bliźniak B dostępny">
+<image href="img/front.jpg" width="1600" height="820"/>
+<polygon class="seg sold" data-u="A" tabindex="0" role="button" aria-label="Bliźniak A - sprzedany" points="147,447 393,276 687,518 807,522 807,702 151,702"/>
+<polygon class="seg free" data-u="B" tabindex="0" role="button" aria-label="Bliźniak B - dostępny" points="1456,451 1220,277 920,512 811,522 811,704 1453,704"/>
+<g class="mk" fill="#fff" text-anchor="middle">
+<circle cx="330" cy="610" r="34" fill="var(--red)"/><text x="330" y="622">A</text>
+<circle class="ring" cx="1270" cy="610" r="34"/><circle cx="1270" cy="610" r="34" fill="var(--green)"/><text x="1270" y="622">B</text>
+</g>
+</svg>
+<div class="tip" id="tip"></div>
+</div>
+<p class="hint">Oba bliźniaki mają ten sam układ i metraż, różnią się tylko stroną.</p>
+</div>
+</section>
+
+<style>
+.desc .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.desc .txt p{font-size:17px}
+.desc .spec{margin:0}
+@media(max-width:860px){.desc .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="desc" style="padding-bottom:clamp(64px,9vw,120px)">
+<div class="w">
+<div class="txt">
+<h2 style="margin-bottom:24px">O inwestycji</h2>
+<p>Dwa domy w zabudowie bliźniaczej w Kaleniu, w gminie Żabia Wola. Spokojna, zielona okolica przy lesie, z dojazdem do Grodziska Mazowieckiego, trasy S8 i Warszawy.</p>
+<p>Każdy dom ma 131 m² na parterze i poddaszu użytkowym. Parter to salon z aneksem kuchennym i wyjściem na taras pod pergolą, pokój, łazienka i garaż w bryle budynku. Na poddaszu są sypialnie i łazienka z wanną.</p>
+<p>Domy oddajemy w stanie deweloperskim.</p>
+</div>
+<div>
+<span class="lbl">Parametry</span>
+<dl class="spec" style="border-top:1px solid var(--ink)">
+<dt>Typ zabudowy</dt><dd>bliźniacza</dd>
+<dt>Kondygnacje</dt><dd>parter + poddasze</dd>
+<dt>Konstrukcja</dt><dd>murowana, cegła</dd>
+<dt>Dach</dt><dd>blacha na rąbek</dd>
+<dt>Okna</dt><dd>PCV</dd>
+<dt>Ogrzewanie</dt><dd>pompa ciepła</dd>
+<dt>Garaż</dt><dd>w bryle domu</dd>
+<dt>Media</dt><dd>woda, prąd, internet, szambo</dd>
+<dt>Ogrodzenie</dt><dd>panelowe</dd>
+<dt>Dojazd</dt><dd>droga utwardzona</dd>
+<dt>Stan</dt><dd>deweloperski</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<style>
+.units{background:var(--soft)}
+table{width:100%;border-collapse:collapse}
+th{font-weight:400;font-size:14px;text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
+td .dot{display:inline-flex;align-items:center;gap:8px}
+td .dot::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ok{color:var(--green)}.no{color:var(--red)}
+tr.sold td:not(:nth-child(6)){color:var(--txt)}
+.note{font-size:14px;margin-top:18px}
+</style>
+<section class="sec units" id="lokale">
+<div class="w">
+<div class="head"><div><h2>Domy w inwestycji</h2></div></div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Symbol</th><th>Kondygnacje</th><th>Pokoje</th><th>Metraż</th><th>Termin</th><th>Status</th><th>Działka</th><th>Cena</th><th>Cena/m²</th><th></th></tr></thead>
+<tbody>
+<tr class="sold"><td>Bliźniak A</td><td>parter + poddasze</td><td>4</td><td>131 m²</td><td>05.2027</td><td><span class="dot no">Sprzedany</span></td><td>600 m²</td><td>-</td><td>-</td><td></td></tr>
+<tr><td>Bliźniak B</td><td>parter + poddasze</td><td>4</td><td>131 m²</td><td>05.2027</td><td><span class="dot ok">Dostępny</span></td><td>600 m²</td><td>998 000 zł</td><td>7 618 zł</td><td><a href="#rzuty">Rzuty</a><button class="phb" data-ph>Historia cen</button></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Ceny brutto. Termin oddania: 31.05.2027.</p>
+</div>
+</section>
+
+<style>
+.locs .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.locs .spec{border-top:1px solid var(--ink);margin:28px 0}
+.locs .im{aspect-ratio:4/3;overflow:hidden}.locs .im img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.locs .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec locs">
+<div class="w">
+<div>
+<h2 style="margin-bottom:18px">Lokalizacja</h2>
+<p>Kaleń leży w gminie Żabia Wola, w powiecie grodziskim. Domy stoją przy lesie, z dobrym dojazdem do trasy S8.</p>
+<dl class="spec">
+<dt>Las</dt><dd>w sąsiedztwie</dd>
+<dt>Żabia Wola</dt><dd>ok. 5 km</dd>
+<dt>Trasa S8</dt><dd>ok. 5 km</dd>
+<dt>Grodzisk Mazowiecki</dt><dd>ok. 15 km</dd>
+<dt>Warszawa, centrum</dt><dd>ok. 40 km</dd>
+</dl>
+<a class="btn o" href="https://www.google.com/maps/search/Kale%C5%84,+%C5%BBabia+Wola" target="_blank" rel="noopener">Otwórz w Google Maps</a>
+</div>
+<div class="im"><img src="img/lotnicze.jpg" alt="Widok z lotu ptaka na domy w Kaleniu i sąsiedni las"></div>
+</div>
+</section>
+
+<style>
+.gal{background:#0b0b0a;color:#a3a29b}.gal h2{color:#f1f1ee}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track button{flex:0 0 min(80%,860px);scroll-snap-align:start;border:0;padding:0;cursor:zoom-in;background:#222;aspect-ratio:16/9}
+.track img{width:100%;height:100%;object-fit:cover}
+.arr{display:flex;gap:10px}
+.arr button{width:48px;height:48px;border-radius:50%;border:1px solid #555;background:transparent;color:#f1f1ee;cursor:pointer;display:grid;place-items:center}
+.arr svg{width:16px;height:16px}
+.gal .sub{margin-top:72px}
+</style>
+<section class="sec gal" id="galeria">
+<div class="w">
+<div class="head"><div><h2>Wizualizacje</h2></div><div class="arr" data-t="t1"></div></div>
+<div class="track" id="t1">
+<button data-src="img/ogrod.jpg"><img src="img/ogrod.jpg" alt="Dom od strony ogrodu z tarasem"></button>
+<button data-src="img/front.jpg"><img src="img/front.jpg" alt="Front domów z garażami"></button>
+<button data-src="img/lotnicze.jpg"><img src="img/lotnicze.jpg" alt="Widok z lotu ptaka na działki przy lesie"></button>
+</div>
+<div class="head sub" id="rzuty"><div><h2>Rzuty</h2><p>Parter i poddasze</p></div><div class="arr" data-t="t2"></div></div>
+<div class="track" id="t2">
+<button data-src="img/rzut-parter.jpg"><img src="img/rzut-parter.jpg" alt="Rzut parteru: garaż, salon z kuchnią, pokój, łazienka"></button>
+<button data-src="img/rzut-pietro.jpg"><img src="img/rzut-pietro.jpg" alt="Rzut poddasza: sypialnie i łazienka"></button>
+</div>
+</div>
+</section>
+
+<style>
+.cta .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+.cta h2{font-size:clamp(36px,5.5vw,68px);max-width:720px}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<section class="sec cta">
+<div class="w">
+<div><h2>Umów się na prezentację</h2><p style="margin:16px 0 0;max-width:480px">Pokażemy dom, działkę i okolicę.</p></div>
+<div class="row"><a class="btn" href="#kontakt">Napisz do nas</a><a class="btn o" href="tel:+48660617455">+48 660 617 455</a></div>
+</div>
+</section>
+
+<div class="w" style="padding-bottom:40px;font-size:13px;border-top:1px solid var(--line);padding-top:24px">Wizualizacje mają charakter poglądowy. Ceny brutto. Informacje na stronie nie stanowią oferty w rozumieniu Kodeksu cywilnego.</div>
+</main>
+
+<!-- ============ O FIRMIE ============ -->
+<main data-page="o-firmie">
+<style>
+.ab-h{padding:clamp(48px,7vw,96px) 0 0}
+.ab-h h1{font-size:clamp(44px,7vw,92px);letter-spacing:-.055em;line-height:.95;max-width:960px}
+.ab-img{margin-top:clamp(36px,5vw,64px);height:clamp(280px,46vw,580px);overflow:hidden}.ab-img img{width:100%;height:100%;object-fit:cover}
+.ab .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px)}
+.ab .txt p{font-size:18px;color:var(--ink)}
+.brand{background:var(--sage)}
+.brand .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.brand img{width:min(100%,300px)}
+@media(max-width:860px){.ab .w,.brand .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ab-h">
+<div class="w"><h1>Budujemy niewiele, ale porządnie.</h1></div>
+<div class="ab-img"><img src="img/front.jpg" alt="Domy 4MK Development w Kaleniu - widok od ulicy"></div>
+</section>
+<section class="sec ab">
+<div class="w">
+<div><h2>O nas</h2></div>
+<div class="txt">
+<p>4MK Development to deweloper z Mazowsza. Realizujemy małe inwestycje domów jednorodzinnych i bliźniaczych w spokojnych miejscowościach pod Warszawą.</p>
+<p>Zamiast osiedli na kilkadziesiąt lokali wybieramy kilka domów na dobrej działce. Każdy z nich prowadzimy sami - od projektu do przekazania kluczy.</p>
+</div>
+</div>
+</section>
+<section class="sec brand">
+<div class="w">
+<img src="img/logo-white.png" alt="Logo 4MK Development">
+<div>
+<span class="lbl" style="color:var(--ink)">Pierwsza inwestycja</span>
+<h2 style="margin-bottom:18px">Kaleń, gm. Żabia Wola</h2>
+<p style="color:var(--ink)">Dwa domy po 131 m² w zabudowie bliźniaczej, na działkach 600 m². Bliźniak A jest sprzedany, bliźniak B czeka na właściciela.</p>
+<a class="btn" href="#kalen" style="margin-top:8px">Zobacz inwestycję</a>
+</div>
+</div>
+</section>
+</main>
+
+<!-- ============ KONTAKT ============ -->
+<main data-page="kontakt">
+<style>
+.ct .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px)}
+.ct h1{font-size:clamp(44px,7vw,88px);letter-spacing:-.055em;line-height:.95;margin-bottom:24px}
+.ct .spec{border-top:1px solid var(--ink);margin:36px 0 12px}
+form{display:grid;gap:18px;align-content:start}
+label{display:grid;gap:8px;font-size:14px}
+input,textarea,select{font:16px Arimo,sans-serif;padding:14px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);min-height:48px}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:none}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:13px}.chk input{min-height:auto;margin-top:2px;width:18px;height:18px;accent-color:#080808}
+.sent{display:none;padding:16px 0;border-top:1px solid var(--ink);color:var(--ink)}
+@media(max-width:860px){.ct .w{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec ct">
+<div class="w">
+<div>
+<h1>Kontakt</h1>
+<p style="max-width:420px">Zadzwoń albo zostaw wiadomość - oddzwonimy i umówimy prezentację domu w Kaleniu.</p>
+<dl class="spec">
+<dt>Telefon</dt><dd>+48 660 617 455</dd>
+<dt>E-mail</dt><dd>kontakt@4mkdevelopment.pl</dd>
+<dt>Inwestycja</dt><dd>Kaleń, gm. Żabia Wola</dd>
+</dl>
+<p style="font-size:13px">Adres e-mail jest przykładowy - do podmiany.</p>
+</div>
+<form id="f">
+<div class="two"><label>Imię i nazwisko<input name="n" required autocomplete="name"></label><label>Telefon<input name="t" type="tel" autocomplete="tel"></label></div>
+<label>E-mail<input name="e" type="email" required autocomplete="email"></label>
+<label>Temat<select name="s"><option>Dom w Kaleniu - bliźniak B</option><option>Kolejne inwestycje</option><option>Inne</option></select></label>
+<label>Wiadomość<textarea name="m"></textarea></label>
+<label class="chk"><input type="checkbox" required> Wyrażam zgodę na przetwarzanie moich danych osobowych w celu odpowiedzi na zapytanie.</label>
+<button class="btn" type="submit" style="justify-self:start">Wyślij</button>
+<div class="sent" id="sent">Dziękujemy. To podgląd strony - po wdrożeniu formularz trzeba podłączyć do skrzynki e-mail.</div>
+</form>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:#0b0b0a;color:#8f8d86;padding:clamp(56px,8vw,96px) 0 32px;font-size:15px}
+footer .g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+footer img{height:80px;width:auto}
+footer h4{color:#f1f1ee;font-size:15px;font-weight:500;letter-spacing:0;margin-bottom:14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .bt{border-top:1px solid #262624;margin-top:64px;padding-top:24px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){footer .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .g>div:first-child{grid-column:1/-1}}
+</style>
+<footer>
+<div class="w">
+<div class="g">
+<div><img src="img/logo-white.png" alt="4MK Development"></div>
+<div><h4>Strona</h4><ul><li><a href="#start">Strona główna</a></li><li><a href="#kalen">Inwestycja Kaleń</a></li><li><a href="#o-firmie">O firmie</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+<div><h4>Kontakt</h4><ul><li>+48 660 617 455</li><li>kontakt@4mkdevelopment.pl</li></ul></div>
+<div><h4>Inwestycja</h4><ul><li>Kaleń</li><li>gm. Żabia Wola</li></ul></div>
+</div>
+<div class="bt"><span>© 2026 4MK Development</span><span>Polityka prywatności</span></div>
+</div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{max-width:96vw;max-height:88vh}
+dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#080808;cursor:pointer;display:grid;place-items:center}
+</style>
+<style>
+#ph{background:var(--bg);color:var(--txt);padding:32px 28px 28px;width:min(440px,calc(100% - 32px));max-width:none;border-top:3px solid var(--green);animation:pop .3s cubic-bezier(.2,.7,.2,1)}
+#ph::backdrop{background:rgba(0,0,0,.5)}
+#ph h4{font-size:24px;margin-bottom:4px}
+#ph table{margin:22px 0 16px}
+#ph th,#ph td{padding:12px 12px 12px 0;font-size:15px}
+#ph td:last-child,#ph th:last-child{text-align:right;padding-right:0}
+#ph .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+#ph p{font-size:13px;margin:0}
+</style>
+<dialog id="ph" aria-labelledby="phh">
+<button class="x" aria-label="Zamknij"><svg width="12" height="12" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+<span class="lbl" style="margin-bottom:6px">Domy w Kaleniu</span>
+<h4 id="phh">Historia cen - Bliźniak B</h4>
+<table><thead><tr><th>Data zmiany</th><th>Cena</th><th>Cena/m²</th></tr></thead>
+<tbody><tr><td>01.10.2026</td><td>998 000 zł</td><td>7 618 zł</td></tr></tbody></table>
+<p>Ceny brutto. Od rozpoczęcia sprzedaży cena nie uległa zmianie.</p>
+</dialog>
+<dialog id="lb"><button aria-label="Zamknij"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1L1 13"/></svg></button><img alt=""></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const plus='<svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M7 0v14M0 7h14"/></svg>';
+const faq=[
+['W jakim standardzie oddajecie domy?','W stanie deweloperskim (do wykończenia) - z instalacjami, pompą ciepła, oknami PCV, ogrodzeniem i utwardzonym dojazdem.'],
+['Kiedy mogę się wprowadzić?','Planowany termin oddania to 31 maja 2027 r.'],
+['Czy mogę kupić dom na kredyt?','Tak. Przygotujemy dokumenty, których wymaga bank.'],
+['Czy można zmienić układ pomieszczeń?','Na obecnym etapie budowy część zmian jest możliwa - zapytaj nas o szczegóły.'],
+['Jak umówić się na oglądanie?','Zadzwoń lub napisz przez formularz kontaktowy.']];
+$('#faq').innerHTML=faq.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}${plus}</summary><p>${q[1]}</p></details>`).join('');
+
+const pages=$$('[data-page]'),links=$$('nav a'),nav=$('#nav'),bg=$('#burger');
+const sub={rzuty:'kalen',galeria:'kalen',lokale:'kalen',wybor:'kalen'};
+function route(){
+  const h=location.hash.slice(1);let p=sub[h]||h;
+  if(!pages.some(x=>x.dataset.page===p))p='start';
+  pages.forEach(x=>x.classList.toggle('on',x.dataset.page===p));
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
+  nav.classList.remove('open');bg.setAttribute('aria-expanded','false');
+  if(sub[h])document.getElementById(h)?.scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+
+const ar=d=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${d}"/></svg>`;
+$$('.arr').forEach(a=>{
+  a.innerHTML=`<button data-d="-1" aria-label="Poprzednie">${ar('M10 2L4 8l6 6')}</button><button data-d="1" aria-label="Następne">${ar('M6 2l6 6-6 6')}</button>`;
+  a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=document.getElementById(a.dataset.t);t.scrollBy({left:+b.dataset.d*t.clientWidth*.8,behavior:'smooth'})});
+});
+const lb=$('#lb');
+$$('.track button').forEach(b=>b.addEventListener('click',()=>{const i=lb.querySelector('img');i.src=b.dataset.src;i.alt=b.querySelector('img').alt;lb.showModal()}));
+lb.addEventListener('click',()=>lb.close());
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#sent').style.display='block'});
+
+/* animacje wejścia */
+const rv=['h2','.head p','.inv','.rows>div','.spec dt','.spec dd','#faq details','.kf>div','.ttl>*','.legend','.txt p','table tbody tr','.track','.cta .row','footer .g>div','.ab .txt p','.brand .w>*','.ct form>*','.avail'];
+const ri=['.inv a.im','.std .im','.locs .im','.ab-img','.stage'];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$(rv.join(',')).forEach(el=>{
+  if(el.closest('.hero'))return;
+  const sib=[...el.parentElement.children].filter(c=>c.matches(rv.join(',')));
+  el.style.setProperty('--d',Math.min(sib.indexOf(el),8)*0.07+'s');
+  el.classList.add('rv');io.observe(el);
+});
+$$(ri.join(',')).forEach(el=>{el.classList.add('rvi');io.observe(el)});
+
+/* historia cen */
+const clock='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>';
+const ph=$('#ph');
+document.addEventListener('click',e=>{if(e.target.closest('[data-ph]')){e.preventDefault();ph.showModal()}});
+ph.addEventListener('click',e=>{if(e.target===ph||e.target.closest('.x'))ph.close()});
+
+/* interaktywna wizualizacja */
+const U={
+ A:{st:'sold',lab:'Sprzedany',x:400},
+ B:{st:'free',lab:'Dostępny',x:1200,price:'998 000 zł'}
+};
+const tip=$('#tip'),stage=$('#stage'),segs=$$('.seg');let pinned=null;
+let cur=null;
+function show(k){
+  const u=U[k];
+  segs.forEach(s=>s.classList.toggle('act',s.dataset.u===k));
+  if(cur===k&&tip.classList.contains('on'))return;cur=k;
+  segs.forEach(s=>s.classList.toggle('act',s.dataset.u===k));
+  tip.innerHTML=`<div class="hd"><h4>Bliźniak ${k}</h4><span class="tag ${u.st}">${u.lab}</span></div>
+  <p class="sm">131 m², działka 600 m², 4 pokoje + garaż, oddanie 05.2027</p>
+  ${u.st==='free'?`<div class="pr">${u.price}</div><button class="phb" data-ph>${clock}Historia cen</button><a class="btn" href="#kontakt">Zapytaj o ten dom</a>`:`<p style="margin:0;color:var(--ink)">Ten dom znalazł już właściciela.</p>`}`;
+  tip.style.left=(u.x/1600*100)+'%';
+  tip.classList.add('on');
+}
+function hide(){if(pinned)return show(pinned);segs.forEach(s=>s.classList.remove('act'));tip.classList.remove('on');cur=null}
+segs.forEach(s=>{
+  const k=s.dataset.u;
+  s.addEventListener('mouseenter',()=>show(k));
+  s.addEventListener('focus',()=>show(k));
+  s.addEventListener('click',()=>{pinned=pinned===k?null:k;pinned?show(k):hide()});
+  s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.dispatchEvent(new Event('click'))}});
+});
+stage.addEventListener('mouseleave',hide);
+$$('.seg').forEach(s=>s.addEventListener('blur',hide));
+}
+</script>
+</body>
+</html>
